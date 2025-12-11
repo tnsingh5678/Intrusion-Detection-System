@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="robots" content="noindex, nofollow">
+    <title>Intrusion Detection System</title>
+
+    <!-- Bootstrap 3 -->
+    <link rel="stylesheet" href="//maxcdn.bootstrapcdn.com/bootstrap/3.3.7/css/bootstrap.min.css">
+
+    <!-- jQuery and Socket.io -->
+    <script src="//cdnjs.cloudflare.com/ajax/libs/jquery/3.6.0/jquery.min.js"></script>
+    <script src="//cdnjs.cloudflare.com/ajax/libs/socket.io/4.4.1/socket.io.min.js"></script>
+
+    <!-- Chart.js -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/2.5.0/Chart.min.js"></script>
+
+    <!-- Custom JS -->
+    <script src="static/js/application.js"></script>
+
+    <!-- Dark Theme Styles -->
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #1e1e2f;
+            color: #e0e0e0;
+            padding-top: 30px;
+        }
+
+        /* Jumbotron */
+        .jumbotron {
+            background: linear-gradient(135deg, #2c2c44, #1e1e2f);
+            color: #ffffff;
+            padding: 3rem 2rem;
+            text-align: center;
+            border-radius: 15px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.7);
+        }
+        .jumbotron h1 {
+            font-size: 3rem;
+            font-weight: bold;
+        }
+        .jumbotron p {
+            font-size: 1.3rem;
+            color: #c0c0c0;
+        }
+
+        /* Chart container */
+        canvas#myChart {
+            width: 100% !important;
+            height: 300px !important;
+            background: #2c2c44;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.5);
+            margin-bottom: 30px;
+        }
+
+        /* Logs Table */
+        #log {
+            background: #2c2c44;
+            border-radius: 12px;
+            padding: 15px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.5);
+        }
+        #details {
+            width: 100%;
+            border-collapse: collapse;
+        }
+        #details th, #details td {
+            padding: 10px;
+            text-align: left;
+            border-bottom: 1px solid #444;
+        }
+        #details th {
+            background-color: #3a3a5a;
+            color: #ffffff;
+        }
+        #details tr:hover {
+            background-color: rgba(255,255,255,0.05);
+        }
+
+        h3, p {
+            color: #e0e0e0;
+        }
+
+        /* NoScript alert */
+        #noscript {
+            background-color: #ff4c4c;
+            color: white;
+            padding: 15px;
+            border-radius: 10px;
+            text-align: center;
+            margin-top: 20px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div class="jumbotron">
+        <h1>Intrusion Detection System</h1>
+        
+    </div>
+</div>
+
+<div class="container" id="content">
+    <canvas id="myChart"></canvas>
+
+    <div class="row">
+        <p>Captured flow info here:</p>
+        <h3>Captured Flow:</h3>
+        <div id="log">
+            <table id="details" class="display compact">
+                <thead>
+                    <tr>
+                        <th>Time</th>
+                        <th>Source IP</th>
+                        <th>Destination IP</th>
+                        <th>Protocol</th>
+                        <th>Status</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <!-- Data dynamically added here -->
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+<noscript>
+    <div id="noscript">
+        Javascript is disabled in your browser. You must enable Javascript to use this page.
+    </div>
+</noscript>
+
+<!-- Dark Chart.js Example -->
+<script>
+    const ctx = document.getElementById('myChart').getContext('2d');
+    const myChart = new Chart(ctx, {
+        type: 'line',
+        data: {
+            labels: ['00:00','01:00','02:00','03:00','04:00','05:00'],
+            datasets: [{
+                label: 'Detected Threats',
+                data: [3,5,2,8,6,4],
+                borderColor: '#ff6f61',
+                backgroundColor: 'rgba(255,111,97,0.2)',
+                borderWidth: 2,
+                fill: true,
+                tension: 0.3
+            }]
+        },
+        options: {
+            responsive: true,
+            legend: { labels: { fontColor: '#ffffff' } },
+            scales: {
+                xAxes: [{ ticks: { fontColor: '#ffffff' } }],
+                yAxes: [{ ticks: { fontColor: '#ffffff', beginAtZero: true } }]
+            }
+        }
+    });
+</script>
+
+</body>
+</html>
